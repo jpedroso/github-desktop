@@ -16,6 +16,13 @@ interface IHistoryFilterOptionsProps {
 
   /** Callback when the first parent only setting changes */
   readonly onShowFirstParentOnlyChanged: (value: boolean) => void
+
+  /**
+   * Whether the filter button is disabled.
+   * When disabled (e.g., in Compare mode), the button shows a visual
+   * disabled state and the popover cannot be opened.
+   */
+  readonly disabled?: boolean
 }
 
 interface IHistoryFilterOptionsState {
@@ -48,6 +55,9 @@ export class HistoryFilterOptions extends React.Component<
   }
 
   private openFilterOptions = () => {
+    if (this.props.disabled) {
+      return
+    }
     this.setState({ isFilterOptionsOpen: true })
   }
 
@@ -97,10 +107,15 @@ export class HistoryFilterOptions extends React.Component<
   }
 
   public render() {
-    const hasActiveFilters = this.props.showFirstParentOnly
-    const buttonTextLabel = `Filter Options${
-      hasActiveFilters ? ' (1 applied)' : ''
-    }`
+    const { showFirstParentOnly, disabled } = this.props
+    const hasActiveFilters = showFirstParentOnly
+
+    let buttonTextLabel = 'Filter Options'
+    if (disabled) {
+      buttonTextLabel = 'Filter Options (only available in History mode)'
+    } else if (hasActiveFilters) {
+      buttonTextLabel = 'Filter Options (1 applied)'
+    }
 
     return (
       <>
@@ -110,6 +125,7 @@ export class HistoryFilterOptions extends React.Component<
           })}
           onClick={this.openFilterOptions}
           ariaExpanded={this.state.isFilterOptionsOpen}
+          disabled={disabled}
           onButtonRef={this.onFilterOptionsButtonRef}
           tooltip={buttonTextLabel}
           ariaLabel={buttonTextLabel}

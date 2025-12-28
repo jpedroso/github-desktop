@@ -112,6 +112,16 @@
         background-color: var(--secondary-button-background);
       }
     }
+
+    &[aria-disabled='true'] {
+      opacity: 0.5;
+      cursor: not-allowed;
+
+      &:hover {
+        color: var(--text-color);
+        background-color: inherit;
+      }
+    }
   }
 
   .compare-commit-list {

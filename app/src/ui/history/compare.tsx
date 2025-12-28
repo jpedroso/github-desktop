@@ -163,8 +163,10 @@ export class CompareSidebar extends React.Component<
   }
 
   public render() {
-    const { branches, filterText, showBranchList } = this.props.compareState
+    const { branches, filterText, showBranchList, formState } =
+      this.props.compareState
     const placeholderText = getPlaceholderText(this.props.compareState)
+    const isInCompareMode = formState.kind === HistoryTabMode.Compare
 
     return (
       <div id="compare-view" role="tabpanel" aria-labelledby="history-tab">
@@ -172,6 +174,7 @@ export class CompareSidebar extends React.Component<
           <HistoryFilterOptions
             showFirstParentOnly={this.props.showFirstParentOnly}
             onShowFirstParentOnlyChanged={this.onShowFirstParentOnlyChanged}
+            disabled={isInCompareMode}
           />
           <FancyTextBox
             ariaLabel="Branch filter"
