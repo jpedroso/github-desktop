@@ -77,6 +77,7 @@
     justify-content: space-between;
     display: inline-flex;
     align-items: center;
+    padding-right: var(--spacing-half);
     position: relative;
 
     &.active {
