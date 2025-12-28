@@ -1565,8 +1565,12 @@ export class AppStore extends TypedBaseStore<IAppState> {
         previousTip !== null &&
         currentSha === previousTip
 
+      const filterIsUnchanged =
+        compareState.showFirstParentOnly === this.showFirstParentOnly
+
       if (
         tipIsUnchanged &&
+        filterIsUnchanged &&
         formState.kind === HistoryTabMode.History &&
         commitSHAs.length > 0
       ) {
@@ -1596,6 +1600,7 @@ export class AppStore extends TypedBaseStore<IAppState> {
         commitSHAs: commits,
         filterText: '',
         showBranchList: false,
+        showFirstParentOnly: this.showFirstParentOnly,
       }))
       this.updateOrSelectFirstCommit(repository, commits)
 
@@ -8514,15 +8519,11 @@ export class AppStore extends TypedBaseStore<IAppState> {
     this.showFirstParentOnly = value
     setShowFirstParentOnly(value)
     this.emitUpdate()
-
-    // Refresh history for current repository if one is selected
+    // Refresh history for current repository if one is selected.
+    // The compare state tracks what filter was used for the cached commits,
+    // so _executeCompare will detect the mismatch and re-fetch automatically.
     const state = this.getSelectedState()
     if (state?.type === SelectionType.Repository) {
-      // Clear the cached commits to force a refresh with the new filter
-      this.repositoryStateCache.updateCompareState(state.repository, () => ({
-        commitSHAs: [],
-      }))
-
       await this._executeCompare(state.repository, {
         kind: HistoryTabMode.History,
       })

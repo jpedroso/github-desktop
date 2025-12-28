@@ -865,6 +865,12 @@ export interface ICompareState {
   /** The SHA associated with the most recent history state */
   readonly tip: string | null
 
+  /**
+   * The value of the "Show first parent only" filter that was used to fetch
+   * the currently cached commits. Used to determine if the cache is stale.
+   */
+  readonly showFirstParentOnly: boolean
+
   /** The SHAs of commits to render in the compare list */
   readonly commitSHAs: ReadonlyArray<string>
 

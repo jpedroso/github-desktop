@@ -346,6 +346,7 @@ function getInitialRepositoryState(): IRepositoryState {
       tip: null,
       mergeStatus: null,
       showBranchList: false,
+      showFirstParentOnly: false,
       filterText: '',
       commitSHAs: [],
       shasToHighlight: [],
