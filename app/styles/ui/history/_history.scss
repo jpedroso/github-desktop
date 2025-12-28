@@ -27,10 +27,91 @@
   }
 
   .compare-form {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-half);
     background: var(--box-alt-background-color);
     flex: initial;
-    padding: var(--spacing-half);
+    padding: var(--spacing-half) var(--spacing);
     border-bottom: var(--base-border);
+
+    .fancy-text-box-component {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  .history-filter-popover {
+    text-align: left;
+    min-width: 200px;
+
+    .filter-popover-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      h3 {
+        margin: 0;
+      }
+    }
+
+    .filter-options {
+      margin: var(--spacing) 0;
+    }
+
+    .popover-content {
+      padding: var(--spacing) var(--spacing) 0 var(--spacing);
+    }
+
+    @include close-button;
+
+    .close {
+      margin: 0;
+    }
+  }
+
+  .history-filter-button {
+    flex-shrink: 0;
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-color);
+    justify-content: space-between;
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+
+    &.active {
+      span:first-child {
+        color: var(--box-selected-active-background-color);
+      }
+    }
+
+    .active-badge {
+      position: absolute;
+      right: 18px;
+      top: 4px;
+
+      .badge-bg {
+        padding: 1px;
+        border-radius: 50%;
+        background-color: var(--secondary-button-background);
+
+        .badge {
+          width: 5px;
+          height: 5px;
+          background-color: var(--box-selected-active-background-color);
+          border-radius: 50%;
+        }
+      }
+    }
+
+    &:hover {
+      color: var(--text-secondary-color);
+      background-color: inherit;
+
+      .badge-bg {
+        background-color: var(--secondary-button-background);
+      }
+    }
   }
 
   .compare-commit-list {

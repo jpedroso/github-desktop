@@ -8,6 +8,7 @@ import {
   ComparisonMode,
   IDisplayHistory,
 } from '../../lib/app-state'
+import { HistoryFilterOptions } from './history-filter-options'
 import { CommitList } from './commit-list'
 import { Repository } from '../../models/repository'
 import { Branch } from '../../models/branch'
@@ -72,6 +73,9 @@ interface ICompareSidebarState {
 
   /** Data to be reordered via keyboard */
   readonly keyboardReorderData?: KeyboardInsertionData
+
+  /** Whether to show only first parent commits in history */
+  readonly showFirstParentOnly: boolean
 }
 
 /** If we're within this many rows from the bottom, load the next history batch. */
@@ -91,7 +95,7 @@ export class CompareSidebar extends React.Component<
   public constructor(props: ICompareSidebarProps) {
     super(props)
 
-    this.state = { focusedBranch: null }
+    this.state = { focusedBranch: null, showFirstParentOnly: false }
   }
 
   public componentWillReceiveProps(nextProps: ICompareSidebarProps) {
@@ -165,6 +169,10 @@ export class CompareSidebar extends React.Component<
     return (
       <div id="compare-view" role="tabpanel" aria-labelledby="history-tab">
         <div className="compare-form">
+          <HistoryFilterOptions
+            showFirstParentOnly={this.state.showFirstParentOnly}
+            onShowFirstParentOnlyChanged={this.onShowFirstParentOnlyChanged}
+          />
           <FancyTextBox
             ariaLabel="Branch filter"
             symbol={octicons.gitBranch}
@@ -187,6 +195,10 @@ export class CompareSidebar extends React.Component<
 
   private onBranchesListRef = (branchList: BranchList | null) => {
     this.branchList = branchList
+  }
+
+  private onShowFirstParentOnlyChanged = (value: boolean) => {
+    this.setState({ showFirstParentOnly: value })
   }
 
   private renderCommits() {
