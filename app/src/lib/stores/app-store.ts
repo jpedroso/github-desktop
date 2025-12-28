@@ -625,7 +625,7 @@ export class AppStore extends TypedBaseStore<IAppState> {
 
   private showChangesFilter: boolean = false
 
-  private showFirstParentOnly: boolean = false
+  private showFirstParentOnly: boolean = getShowFirstParentOnly()
 
   public constructor(
     private readonly gitHubUserStore: GitHubUserStore,
@@ -1576,7 +1576,11 @@ export class AppStore extends TypedBaseStore<IAppState> {
       }
 
       // load initial group of commits for current branch
-      const commits = await gitStore.loadCommitBatch('HEAD', 0)
+      const commits = await gitStore.loadCommitBatch(
+        'HEAD',
+        0,
+        this.showFirstParentOnly
+      )
 
       if (commits === null) {
         return
@@ -1746,7 +1750,11 @@ export class AppStore extends TypedBaseStore<IAppState> {
       }
 
       if (!newCommits || newCommits.length === 0) {
-        newCommits = await gitStore.loadCommitBatch('HEAD', commits.length)
+        newCommits = await gitStore.loadCommitBatch(
+          'HEAD',
+          commits.length,
+          this.showFirstParentOnly
+        )
       }
 
       if (!newCommits) {
@@ -2388,8 +2396,6 @@ export class AppStore extends TypedBaseStore<IAppState> {
       showChangesFilterKey,
       showChangesFilterDefault
     )
-
-    this.showFirstParentOnly = getShowFirstParentOnly()
 
     this.emitUpdateNow()
 
@@ -8504,11 +8510,23 @@ export class AppStore extends TypedBaseStore<IAppState> {
     this.emitUpdate()
   }
 
-  public _setShowFirstParentOnly(value: boolean): Promise<void> {
+  public async _setShowFirstParentOnly(value: boolean): Promise<void> {
     this.showFirstParentOnly = value
     setShowFirstParentOnly(value)
     this.emitUpdate()
-    return Promise.resolve()
+
+    // Refresh history for current repository if one is selected
+    const state = this.getSelectedState()
+    if (state?.type === SelectionType.Repository) {
+      // Clear the cached commits to force a refresh with the new filter
+      this.repositoryStateCache.updateCompareState(state.repository, () => ({
+        commitSHAs: [],
+      }))
+
+      await this._executeCompare(state.repository, {
+        kind: HistoryTabMode.History,
+      })
+    }
   }
 }
 

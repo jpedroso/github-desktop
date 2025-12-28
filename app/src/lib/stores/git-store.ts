@@ -214,20 +214,31 @@ export class GitStore extends BaseStore {
   }
 
   /** Load a batch of commits from the repository, using a given commitish object as the starting point */
-  public async loadCommitBatch(commitish: string, skip: number) {
+  public async loadCommitBatch(
+    commitish: string,
+    skip: number,
+    firstParentOnly: boolean = false
+  ) {
     if (this.requestsInFight.has(LoadingHistoryRequestKey)) {
       return null
     }
 
-    const requestKey = `history/compare/${commitish}/skip/${skip}`
+    const requestKey = `history/compare/${commitish}/skip/${skip}/firstParent/${firstParentOnly}`
     if (this.requestsInFight.has(requestKey)) {
       return null
     }
 
     this.requestsInFight.add(requestKey)
 
+    const additionalArgs = firstParentOnly ? ['--first-parent'] : []
     const commits = await this.performFailableOperation(() =>
-      getCommits(this.repository, commitish, CommitBatchSize, skip)
+      getCommits(
+        this.repository,
+        commitish,
+        CommitBatchSize,
+        skip,
+        additionalArgs
+      )
     )
 
     this.requestsInFight.delete(requestKey)
