@@ -100,7 +100,12 @@ export class HistoryFilterOptions extends React.Component<
             }
             onChange={this.onShowFirstParentOnlyChanged}
             label="Show first parent only"
+            ariaDescribedBy="first-parent-description"
           />
+          <span id="first-parent-description" className="sr-only">
+            When enabled, shows only the first parent of merge commits, hiding
+            commits from merged branches. Equivalent to git log --first-parent.
+          </span>
         </div>
       </Popover>
     )
@@ -125,6 +130,7 @@ export class HistoryFilterOptions extends React.Component<
           })}
           onClick={this.openFilterOptions}
           ariaExpanded={this.state.isFilterOptionsOpen}
+          ariaHaspopup="dialog"
           disabled={disabled}
           onButtonRef={this.onFilterOptionsButtonRef}
           tooltip={buttonTextLabel}
