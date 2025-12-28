@@ -349,6 +349,10 @@ import {
 } from '../custom-integration'
 import { updateStore } from '../../ui/lib/update-store'
 import { BypassReasonType } from '../../ui/secret-scanning/bypass-push-protection-dialog'
+import {
+  getShowFirstParentOnly,
+  setShowFirstParentOnly,
+} from '../show-first-parent-only'
 
 const LastSelectedRepositoryIDKey = 'last-selected-repository-id'
 
@@ -620,6 +624,8 @@ export class AppStore extends TypedBaseStore<IAppState> {
   private commitMessageGenerationButtonClicked: boolean = false
 
   private showChangesFilter: boolean = false
+
+  private showFirstParentOnly: boolean = false
 
   public constructor(
     private readonly gitHubUserStore: GitHubUserStore,
@@ -1122,6 +1128,7 @@ export class AppStore extends TypedBaseStore<IAppState> {
       commitMessageGenerationButtonClicked:
         this.commitMessageGenerationButtonClicked,
       showChangesFilter: this.showChangesFilter,
+      showFirstParentOnly: this.showFirstParentOnly,
     }
   }
 
@@ -2381,6 +2388,8 @@ export class AppStore extends TypedBaseStore<IAppState> {
       showChangesFilterKey,
       showChangesFilterDefault
     )
+
+    this.showFirstParentOnly = getShowFirstParentOnly()
 
     this.emitUpdateNow()
 
@@ -8493,6 +8502,13 @@ export class AppStore extends TypedBaseStore<IAppState> {
     setBoolean(showChangesFilterKey, this.showChangesFilter)
     this.updateMenuLabelsForSelectedRepository()
     this.emitUpdate()
+  }
+
+  public _setShowFirstParentOnly(value: boolean): Promise<void> {
+    this.showFirstParentOnly = value
+    setShowFirstParentOnly(value)
+    this.emitUpdate()
+    return Promise.resolve()
   }
 }
 

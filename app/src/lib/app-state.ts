@@ -384,6 +384,9 @@ export interface IAppState {
 
   /** Whether the changes filter is shown */
   readonly showChangesFilter: boolean
+
+  /** Whether to show only first parent commits in history (git log --first-parent) */
+  readonly showFirstParentOnly: boolean
 }
 
 export enum FoldoutType {

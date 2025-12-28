@@ -4056,4 +4056,12 @@ export class Dispatcher {
   public toggleChangesFilterVisibility() {
     this.appStore._toggleChangesFilterVisibility()
   }
+
+  /**
+   * Set whether to show only first parent commits in history
+   * (equivalent to git log --first-parent)
+   */
+  public setShowFirstParentOnly(value: boolean): Promise<void> {
+    return this.appStore._setShowFirstParentOnly(value)
+  }
 }

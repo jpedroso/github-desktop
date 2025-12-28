@@ -61,6 +61,9 @@ interface ICompareSidebarProps {
   readonly isMultiCommitOperationInProgress?: boolean
   readonly shasToHighlight: ReadonlyArray<string>
   readonly accounts: ReadonlyArray<Account>
+
+  /** Whether to show only first parent commits in history */
+  readonly showFirstParentOnly: boolean
 }
 
 interface ICompareSidebarState {
@@ -73,9 +76,6 @@ interface ICompareSidebarState {
 
   /** Data to be reordered via keyboard */
   readonly keyboardReorderData?: KeyboardInsertionData
-
-  /** Whether to show only first parent commits in history */
-  readonly showFirstParentOnly: boolean
 }
 
 /** If we're within this many rows from the bottom, load the next history batch. */
@@ -95,7 +95,7 @@ export class CompareSidebar extends React.Component<
   public constructor(props: ICompareSidebarProps) {
     super(props)
 
-    this.state = { focusedBranch: null, showFirstParentOnly: false }
+    this.state = { focusedBranch: null }
   }
 
   public componentWillReceiveProps(nextProps: ICompareSidebarProps) {
@@ -170,7 +170,7 @@ export class CompareSidebar extends React.Component<
       <div id="compare-view" role="tabpanel" aria-labelledby="history-tab">
         <div className="compare-form">
           <HistoryFilterOptions
-            showFirstParentOnly={this.state.showFirstParentOnly}
+            showFirstParentOnly={this.props.showFirstParentOnly}
             onShowFirstParentOnlyChanged={this.onShowFirstParentOnlyChanged}
           />
           <FancyTextBox
@@ -198,7 +198,7 @@ export class CompareSidebar extends React.Component<
   }
 
   private onShowFirstParentOnlyChanged = (value: boolean) => {
-    this.setState({ showFirstParentOnly: value })
+    this.props.dispatcher.setShowFirstParentOnly(value)
   }
 
   private renderCommits() {

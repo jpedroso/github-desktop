@@ -113,6 +113,9 @@ interface IRepositoryViewProps {
 
   /** Whether or not to show the changes filter */
   readonly showChangesFilter: boolean
+
+  /** Whether to show only first parent commits in history */
+  readonly showFirstParentOnly: boolean
 }
 
 interface IRepositoryViewState {
@@ -330,6 +333,7 @@ export class RepositoryView extends React.Component<
           this.props.askForConfirmationOnCheckoutCommit
         }
         accounts={this.props.accounts}
+        showFirstParentOnly={this.props.showFirstParentOnly}
       />
     )
   }
