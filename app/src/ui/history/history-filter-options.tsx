@@ -54,13 +54,6 @@ export class HistoryFilterOptions extends React.Component<
     this.setState({ isFilterOptionsOpen: false })
   }
 
-  private openFilterOptions = () => {
-    if (this.props.disabled) {
-      return
-    }
-    this.setState({ isFilterOptionsOpen: true })
-  }
-
   private onShowFirstParentOnlyChanged = () => {
     this.props.onShowFirstParentOnlyChanged(!this.props.showFirstParentOnly)
     this.closeFilterOptions()
@@ -68,6 +61,16 @@ export class HistoryFilterOptions extends React.Component<
 
   private onFilterOptionsButtonRef = (buttonRef: HTMLButtonElement | null) => {
     this.filterOptionsButtonRef = buttonRef
+  }
+
+  // Opens the filter options popover, or closes it if it's already open.
+  private toggleFilterOptionsOpen = () => {
+    if (this.props.disabled) {
+      return
+    }
+    this.setState(prevState => ({
+      isFilterOptionsOpen: !prevState.isFilterOptionsOpen,
+    }))
   }
 
   private renderFilterOptions() {
@@ -128,7 +131,7 @@ export class HistoryFilterOptions extends React.Component<
           className={classNames('history-filter-button', {
             active: hasActiveFilters,
           })}
-          onClick={this.openFilterOptions}
+          onClick={this.toggleFilterOptionsOpen}
           ariaExpanded={this.state.isFilterOptionsOpen}
           ariaHaspopup="dialog"
           disabled={disabled}
